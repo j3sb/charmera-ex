@@ -60,7 +60,9 @@ python3 tools/make_release.py
 - `tools/make_sd_update.py`, `tools/emulate_updater.py`: SD card install/restore files and
   emulator verification
 - `tools/which_build.py`: detect required firmware build from a stock-firmware JPEG
+- `tools/camera_avi.py`: rearrange an ffmpeg-made AVI so the camera lists it
 - `tools/make_release.py`: build both payloads and package a release zip
 - `flasher/`: SPI flash reader/writer for an Adafruit Trinket M0
 - `docs/NOTES.md`, `docs/PORTING_V012.md`: firmware reverse-engineering notes and v012 port map
 - `docs/INSTALL.md`, `docs/RESTORE.md`: end-user install and factory restore guides
+- `docs/VIDEOS.md`: how to play your own videos on the camera

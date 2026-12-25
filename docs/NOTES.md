@@ -148,6 +148,17 @@ Startup requests the next state at `0x6378` from literal `0x6514` (0x10d); setti
   `0x110dc4+4` (getter `0x21ea0`), 0xff = no card. mods/film.c reads the number from that path
   (verified on camera 2026-11-04: the path is already set at the capture hook `0x6e0e4`)
 
+## Video files and the gallery (same code in v012)
+- Card scan `0x2634` (videos), `0x2410` (photos): sets a bit per number in `0x10b5b0` (`MOVI%04d.avi`)
+  and `0x10ba92` (`PICT%04d.jpg`). Files starting with `MOV` and smaller than 512 bytes are deleted
+- The gallery steps through one number sequence (`0x43a0`), checking video, then photo, then `RECR`
+  sound: a video hides a photo with the same number
+- First frame `0x23188`: reads chunks from file offset 0x1000, skips `01wb`, `JUNK` and empty ones, and
+  fails on anything but `00dc`. The camera's AVI writer (`0x8be50`, v008) pads its header to match
+- Codec check (ends `0xf904`) accepts XVID, M4S2, H263 and MJPG; only MJPG tried
+- Converted MJPG video (tools/camera_avi.py, docs/VIDEOS.md) listed and played on a v008 camera
+  2026-12-25
+
 ## Sounds
 `play_sound(n)` at `0x1e850`; ids in table `0x110344` (+4 CLICK, +6 POWERON, +8 POWEROFF,
 +0xC BEEP, +0xE IMG), filled once at boot by `0x1e240`; id 0xFFFF = silent.
